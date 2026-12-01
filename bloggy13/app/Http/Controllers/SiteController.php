@@ -13,11 +13,11 @@ use Fruitcake\LaravelDebugbar\Facades\Debugbar;
 
 class SiteController extends Controller
 {
-    public function home(): View 
+    public function home(): RedirectResponse 
     {
         Log::debug('Loading welcome page');
         Debugbar::debug('Loading welcome page!!!');
-        return view('welcome');
+        return redirect()->route('posts.index');
     }
 
     public function contact(): View 

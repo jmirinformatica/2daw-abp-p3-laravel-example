@@ -18,6 +18,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Navigation\NavigationItem;
 
 use BezhanSalleh\LanguageSwitch\LanguageSwitch;
 use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
@@ -71,6 +72,14 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
+            // Utilitzem funcions anònimes perquè s'executi el codi més endavant
+            ->navigationItems([
+                NavigationItem::make(fn (): string => __('navigation.home'))
+                    ->url(fn (): string => route('home'))
+                    ->icon('heroicon-o-arrow-left-end-on-rectangle')
+                    ->sort(1),
+            ])
+            // Plugins de Filament
             ->plugin(
                 SpatieTranslatablePlugin::make()
                     ->persist()

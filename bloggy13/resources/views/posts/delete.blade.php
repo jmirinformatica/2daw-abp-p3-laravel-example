@@ -1,5 +1,5 @@
 
-<x-layouts::app.header>
+<x-layouts::app>
 
     <div class="mx-auto max-w-xl">
 
@@ -50,7 +50,7 @@
                 </flux:button>
 
                 <flux:button
-                    href="{{ route('posts.show', $post) }}"
+                    href="{{ route('posts.myIndex', $post) }}"
                     variant="ghost"
                     wire:navigate
                 >
@@ -63,4 +63,4 @@
 
     </div>
 
-</x-layouts::app.header>
+</x-layouts::app>

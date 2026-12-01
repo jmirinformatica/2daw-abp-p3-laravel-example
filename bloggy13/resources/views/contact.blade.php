@@ -1,4 +1,4 @@
-<x-layouts::auth>
+<x-layouts::app.header>
 
     <h2>{{ __('contact.title') }}</h2>
 

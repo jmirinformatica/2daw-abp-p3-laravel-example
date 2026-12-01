@@ -26,5 +26,6 @@ return [
     'logout' => 'Log out',
     'hello' => 'Hello, :name',
     'profile' => 'My profile',
+    'contact' => 'Contact',
 
 ];

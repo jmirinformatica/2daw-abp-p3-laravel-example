@@ -26,5 +26,6 @@ return [
     'logout' => 'Cerrar sesión',
     'hello' => 'Hola, :name',
     'profile' => 'Mi perfil',
+    'contact' => 'Contacto',
 
 ];

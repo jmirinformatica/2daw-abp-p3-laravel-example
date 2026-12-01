@@ -55,7 +55,7 @@
                         icon="pencil"
                         wire:navigate
                     >
-                        {{ __('ui.edit_entry') }}
+                        {{ __('ui.edit_post') }}
                     </flux:button>
 
                     @can('delete', $post)
@@ -65,7 +65,7 @@
                             icon="trash"
                             wire:navigate
                         >
-                            {{ __('ui.delete_entry') }}
+                            {{ __('ui.delete_post') }}
                         </flux:button>
                     @endcan
 

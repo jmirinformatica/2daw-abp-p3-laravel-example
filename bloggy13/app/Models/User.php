@@ -100,7 +100,7 @@ class User
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->hasVerifiedEmail();
+        return $this->hasVerifiedEmail() && $this->isAdmin();
     }
 
     public function getFilamentAvatarUrl(): ?string

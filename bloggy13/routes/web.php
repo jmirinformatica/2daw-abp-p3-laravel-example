@@ -19,14 +19,17 @@ Route::get('/language/{locale}', [SiteController::class, 'language'])->name('lan
 Route::get('/contact', [SiteController::class, 'contact'])->name('contact.form');
 Route::post('/contact', [SiteController::class, 'sendMail'])->name('contact.send');
 
-// Llistat i consulta d'entrades publicades (públiques)
-Route::resource('posts', PostController::class)
-    ->only(['index', 'show']);
-
 // Gestió d'entrades (requereix autenticació)
 Route::resource('posts', PostController::class)
     ->except(['index', 'show'])
     ->middleware('auth');
+
+// Llistat i consulta d'entrades publicades (públiques)
+// IMPORTANT: L'ordre ha de ser aquest per evitar conflicte entre les rutes
+// -> posts.create  /posts/create
+// -> posts.show    /posts/{post}
+Route::resource('posts', PostController::class)
+    ->only(['index', 'show']);
 
 // Rutes personalitzades d'usuari autenticat
 Route::controller(PostController::class)

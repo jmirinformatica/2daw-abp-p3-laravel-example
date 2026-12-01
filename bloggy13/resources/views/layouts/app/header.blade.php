@@ -24,27 +24,14 @@
                 {{ __('navigation.home') }}
             </flux:navbar.item>
 
-            @auth
-                @can('create', \App\Models\Post::class)
-                    <flux:navbar.item
-                        icon="files"
-                        :href="route('posts.myIndex')"
-                        :current="request()->routeIs('posts.myIndex')"
-                        wire:navigate
-                    >
-                        {{ __('navigation.my_posts') }}
-                    </flux:navbar.item>
-
-                    <flux:navbar.item
-                        icon="plus"
-                        :href="route('posts.create')"
-                        :current="request()->routeIs('posts.create')"
-                        wire:navigate
-                    >
-                        {{ __('navigation.new_post') }}
-                    </flux:navbar.item>
-                @endcan
-            @endauth
+            <flux:navbar.item
+                icon="envelope"
+                :href="route('contact.form')"
+                :current="request()->routeIs('contact.form')"
+                wire:navigate
+            >
+                {{ __('navigation.contact') }}
+            </flux:navbar.item>
 
         </flux:navbar>
 
@@ -97,7 +84,7 @@
                     @can('create', \App\Models\Post::class)
                         <flux:menu.item
                             href="{{ route('posts.myIndex') }}"
-                            icon="files"
+                            icon="document-text"
                             wire:navigate
                         >
                             {{ __('navigation.my_posts') }}
@@ -140,28 +127,38 @@
                     {{ __('navigation.home') }}
                 </flux:menu.item>
 
+                <flux:menu.item
+                    href="{{ route('contact.form') }}"
+                    icon="envelope"
+                    wire:navigate
+                >
+                    {{ __('navigation.contact') }}
+                </flux:menu.item>
+
                 @auth
+                    <flux:menu.separator />
+
+                    <flux:menu.item
+                        href="{{ route('profile.edit') }}"
+                        icon="user"
+                        wire:navigate
+                    >
+                        {{ __('navigation.profile') }}
+                    </flux:menu.item>
+                    
                     @can('create', \App\Models\Post::class)
                         <flux:menu.item
                             href="{{ route('posts.myIndex') }}"
-                            icon="files"
+                            icon="document-text"
                             wire:navigate
                         >
                             {{ __('navigation.my_posts') }}
-                        </flux:menu.item>
-
-                        <flux:menu.item
-                            href="{{ route('posts.create') }}"
-                            icon="plus"
-                            wire:navigate
-                        >
-                            {{ __('navigation.new_post') }}
                         </flux:menu.item>
                     @endcan
                 @else
                     <flux:menu.separator />
 
-                    <flux:menu.item href="{{ route('login') }}" icon="log-in">
+                    <flux:menu.item href="{{ route('login') }}" icon="identification">
                         {{ __('navigation.login') }}
                     </flux:menu.item>
 
@@ -179,17 +176,7 @@
     {{-- Contingut de la pàgina --}}
     <flux:main container class="py-8">
 
-        @if (session('success'))
-            <flux:callout variant="success" class="mb-6">
-                {{ session('success') }}
-            </flux:callout>
-        @endif
-
-        @if (session('error'))
-            <flux:callout variant="danger" class="mb-6">
-                {{ session('error') }}
-            </flux:callout>
-        @endif
+        <x-flash-messages />
 
         {{ $slot }}
 

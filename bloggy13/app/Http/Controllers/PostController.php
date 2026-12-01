@@ -62,7 +62,7 @@ class PostController extends Controller
             ? $collectionQuery->paginate(8)->withQueryString() 
             : $collectionQuery->get();
         
-        return view("posts.index", [
+        return view($owner ? "posts.my_index" : "posts.index", [
             'posts'  => $posts,
             'search' => $search,
             'owner'  => $owner
@@ -102,7 +102,7 @@ class PostController extends Controller
 
         if ($post) {
             // Patró PRG amb missatge d'èxit
-            return redirect()->route('posts.show', $post)
+            return redirect()->route('posts.myIndex', $post)
                 ->with('success', __(':resource successfully created', [
                     'resource' => __('Post')
                 ]));
@@ -177,7 +177,7 @@ class PostController extends Controller
 
         if ($ok) {
             // Patró PRG amb missatge d'èxit
-            return redirect()->route('posts.show', $post)
+            return redirect()->route('posts.myIndex', $post)
                 ->with('success', __(':resource successfully updated', [
                     'resource' => __('Post')
                 ]));

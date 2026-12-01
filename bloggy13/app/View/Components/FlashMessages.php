@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class Flash extends Component
+class FlashMessages extends Component
 {
     /**
      * Create a new component instance.
@@ -21,6 +21,6 @@ class Flash extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.site.flash');
+        return view('components.site.flash-messages');
     }
 }

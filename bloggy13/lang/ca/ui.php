@@ -30,8 +30,6 @@ return [
     // Consulta
     'back_to_posts' => 'Tornar a les entrades',
     'published_by' => 'Publicat per :author',
-    'edit_entry' => 'Editar entrada',
-    'delete_entry' => 'Eliminar entrada',
 
     // Comentaris
     'comments' => 'Comentaris',

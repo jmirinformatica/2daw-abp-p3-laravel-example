@@ -30,8 +30,6 @@ return [
     // Consulta
     'back_to_posts' => 'Volver a las entradas',
     'published_by' => 'Publicado por :author',
-    'edit_entry' => 'Editar entrada',
-    'delete_entry' => 'Eliminar entrada',
 
     // Comentarios
     'comments' => 'Comentarios',
